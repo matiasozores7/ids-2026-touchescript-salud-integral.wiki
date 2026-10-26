@@ -43,6 +43,7 @@
 * **Autenticación de administradores:** Se supone que las cuentas de administrador/recepcionista son precargadas directamente en la base de datos del sistema. Podrán autenticarse mediante un formulario de login que habilite la sesión para acceder al backoffice.
 * **Autenticación de pacientes:** Se asume que los pacientes deberán registrarse mediante un formulario en el que ingresarán su nombre, apellido, correo electrónico y contraseña. Luego podrán iniciar sesión con sus credenciales para acceder a la plataforma y reservar turnos.
 * **Estados de Turno:** Se asume que cada turno tendrá un estado que permitirá identificar su situación. El sistema actualizará dicho estado según las acciones realizadas, como la reserva, la cancelación, el check-in, la atención médica o la ausencia del paciente.
+* **Especialidades de los médicos:** Se asume que un médico cuenta con una única especialidad principal asignada dentro de la plataforma (relación 1:M con la tabla Especialidades), simplificando la gestión de la agenda y la asignación de turnos sin requerir una tabla intermedia de relaciones múltiples.
 
 ### Hipótesis
 * **Centralización de la gestión:** Se plantea que la implementación de una plataforma web centralizada permitirá reducir los errores de organización, evitar la superposición de turnos médicos y facilitar la administración de las agendas de los profesionales.
