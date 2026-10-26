@@ -8,9 +8,10 @@ Esta plataforma busca centralizar y optimizar la gestión integral de turnos mé
 
 ## Navegación de la Wiki
 
-- **[Alcance y Supuestos](Alcance-y-Supuestos)**: Límites del sistema, módulos frontend/backoffice/backend, hipótesis de trabajo y reglas del negocio.
-- **[API Endpoints](API-Endpoints)**: Documentación detallada de la arquitectura RESTful en Flask y especificación de endpoints.
-- **[Links y Recursos](Links-y-Recursos)**: Enlaces al repositorio, tablero de gestión, mockups y esquema de base de datos.
+- **[Alcance y Supuestos](https://github.com/matiasozores7/ids-2026-touchescript-salud-integral/wiki/Alcance-y-Supuestos)**: Límites del sistema, módulos frontend/backoffice/backend, hipótesis de trabajo y reglas del negocio.
+- **[API Endpoints](https://github.com/matiasozores7/ids-2026-touchescript-salud-integral/wiki/API-Endpoints)**: Documentación detallada de la arquitectura RESTful en Flask y especificación de endpoints.
+- **[Esquema SQL y Base de Datos](https://github.com/matiasozores7/ids-2026-touchescript-salud-integral/wiki/Esquema-SQL-y-Base-de-Datos)**: Descripción del modelo relacional en MySQL, las tablas involucradas y sus relaciones funcionales.
+- **[Mockup y Diseño Visual del Sistema](https://github.com/matiasozores7/ids-2026-touchescript-salud-integral/wiki/Mockup-y-Dise%C3%B1o-Visual-del-Sistema)**: Recorrido visual por las pantallas del flujo de pacientes y el backoffice, junto al enlace al entorno desplegado.
 
 ---
 
