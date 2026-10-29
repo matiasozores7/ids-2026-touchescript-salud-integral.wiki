@@ -6,7 +6,7 @@ El sistema utiliza **MySQL** como motor de persistencia relacional, implementand
 
 A continuación se muestra el esquema de relaciones implementado en la base de datos del centro médico:
  
-<img width="678" height="754" alt="image" src="https://github.com/user-attachments/assets/50911139-92fb-4b52-8629-48a2b1aff01b" />
+<img width="631" height="759" alt="image" src="https://github.com/user-attachments/assets/87967833-b379-4135-bbcf-fb8ab16d5c13" />
 
 ---
 
@@ -60,5 +60,5 @@ Define la disponibilidad horaria y la planificación semanal de atención de cad
 
 ### 8. Turnos
 Tabla transaccional más importante del sistema, encargada de registrar las reservas, los estados y el ciclo de vida de la atención.
-* **Atributos principales:** `id (PK)`, `medico_id (FK)`, `paciente_id (FK)`, `consultorio_id (FK)`, `fecha_hora`, `estado`, `qr_token`.
+* **Atributos principales:** `id (PK)`, `medico_id (FK)`, `paciente_id (FK)`, `consultorio_id (FK)`, `fecha_hora`, `fecha_hora_llegada`, `estado`, `qr_token`.
 * **Relaciones:** Actúa como tabla puente principal al relacionarse de muchos a uno con **Medicos**, con **Pacientes** y con **Consultorios**, uniendo todos los actores necesarios para que ocurra una cita médica.
