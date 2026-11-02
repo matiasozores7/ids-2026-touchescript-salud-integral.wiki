@@ -70,7 +70,16 @@ Se detallan los endpoints desarrollados, sus métodos HTTP, funcionalidades y re
 
 ---
 
-## 7. Salud del sistema
+## 7. Especialidades
+
+| Método | Endpoint | Descripción | Acceso |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/especialidades` | Obtiene el listado paginado de especialidades, incluyendo enlaces HATEOAS. | Administrador |
+| `POST` | `/especialidades` | Registra una nueva especialidad. | Administrador |
+| `PUT` | `/especialidades/{especialidad_id}` | Actualiza los datos de una especialidad existente. | Administrador |
+| `DELETE` | `/especialidades/{especialidad_id}` | Elimina una especialidad existente. | Administrador |
+
+## 8. Salud del sistema
 
 | Método | Endpoint | Descripción | Acceso |
 | :--- | :--- | :--- | :--- |
@@ -78,7 +87,76 @@ Se detallan los endpoints desarrollados, sus métodos HTTP, funcionalidades y re
 
 ---
 
-## 8. Características técnicas implementadas
+## 9. Servicios implementados
+
+### Autenticación
+- Registro de pacientes y creación de sus cuentas de usuario.
+- Normalización de direcciones de correo electrónico.
+- Verificación de correos electrónicos duplicados.
+- Hashing de contraseñas para su almacenamiento seguro.
+- Autenticación de usuarios mediante correo electrónico y contraseña.
+- Verificación del estado activo de las cuentas.
+- Generación de tokens JWT con información del usuario, rol y perfil asociado.
+- Revocación de tokens durante el cierre de sesión.
+
+### Gestión de consultorios
+- Listado paginado de consultorios activos.
+- Registro de nuevos consultorios.
+- Actualización de los datos de consultorios existentes.
+- Baja de consultorios.
+- Validación de existencia y estado activo antes de realizar modificaciones o bajas.
+
+### Dashboard y estadísticas
+- Obtención de pacientes presentes en la sala de espera.
+- Cálculo de la puntualidad de los pacientes según su hora de llegada y la hora programada del turno.
+- Consulta de turnos agrupados por médico y especialidad.
+- Cálculo del porcentaje de ocupación de los consultorios.
+- Generación de estadísticas de ausentismo, incluyendo turnos agendados, atendidos, ausentes y cancelados.
+- Cálculo del porcentaje general de ausentismo y su distribución por médico.
+- Obtención del tiempo promedio de espera de los pacientes, tanto general como por médico.
+
+### Gestión de médicos
+- Listado paginado de médicos.
+- Consulta de los datos de un médico específico.
+- Registro de médicos junto con sus respectivas cuentas de usuario.
+- Asociación de médicos con especialidades existentes.
+- Actualización parcial de los datos personales y profesionales del médico.
+- Validación de correos electrónicos duplicados.
+- Baja lógica de médicos mediante la desactivación de su cuenta de usuario.
+- Restricción de bajas cuando existen turnos reservados o confirmados pendientes.
+
+### Gestión de pacientes
+- Listado de pacientes registrados.
+- Registro de pacientes y creación de sus respectivas cuentas de usuario.
+- Asociación de pacientes con una cobertura médica.
+- Actualización de datos personales y de cobertura.
+- Baja lógica de pacientes mediante la desactivación de su cuenta de usuario.
+- Validación de datos y control de correos electrónicos duplicados.
+
+### Gestión de turnos
+- Generación de turnos disponibles a partir de las agendas de los médicos y dentro de un rango de fechas determinado.
+- Prevención de generación de turnos duplicados en horarios ya ocupados.
+- Reserva de turnos disponibles para pacientes.
+- Validación de disponibilidad y prevención de dobles reservas.
+- Restricción de reservas duplicadas de un mismo paciente con el mismo médico en una fecha.
+- Generación de tokens QR asociados a las reservas.
+- Consulta paginada de los turnos de un paciente, con posibilidad de filtrar por estado.
+- Cancelación de turnos reservados.
+- Validación de transiciones permitidas entre estados de los turnos.
+- Validación de códigos QR y registro del check-in de los pacientes.
+- Control de la ventana horaria habilitada para realizar el check-in.
+- Marcado automático de turnos como ausentes cuando expira el plazo de check-in.
+- Registro de turnos atendidos una vez confirmado el ingreso del paciente.
+
+### Gestión de especialidades
+- Listado paginado de especialidades.
+- Registro de nuevas especialidades.
+- Validación de nombres duplicados.
+- Actualización de los datos de especialidades existentes.
+- Eliminación de especialidades.
+- Restricción de eliminación cuando existen médicos asociados a la especialidad.
+
+## 10. Características técnicas implementadas
 
 ### Autenticación y autorización
 
@@ -103,7 +181,7 @@ Se detallan los endpoints desarrollados, sus métodos HTTP, funcionalidades y re
 
 ---
 
-## 9. Consideraciones
+## 11. Consideraciones
 
 - Los endpoints del módulo de pacientes no cuentan actualmente con decoradores de autenticación o autorización.
 - En el código, el endpoint `/auth/protegido` es una ruta de prueba prevista para su eliminación por eso no se indicó aca.
