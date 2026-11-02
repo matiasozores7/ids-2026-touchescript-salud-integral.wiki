@@ -7,7 +7,7 @@ La comunicación entre la interfaz y el servidor se realiza mediante una API RES
 ## Autenticación
 | Método | Endpoint | Descripción |
 | :--- | :--- | :--- |
-| `POST` | `/api/auth/register` | Registrar un nuevo paciente |
+| `POST` | `/api/auth/registro` | Registrar un nuevo paciente |
 | `POST` | `/api/auth/login` | Iniciar sesión |
 | `POST` | `/api/auth/logout` | Cerrar la sesión actual |
 
@@ -100,3 +100,9 @@ La comunicación entre la interfaz y el servidor se realiza mediante una API RES
 | :--- | :--- | :--- |
 | `GET` | `/api/dashboards/sala-espera` | Obtener orden de llegada del día para recepción |
 | `GET` | `/api/dashboards/estadisticas` | Métricas de ausentismo, ocupación de consultorios y demoras
+
+---
+
+## Consideraciones
+
+- La implementación actual de los endpoints presenta diferencias respecto del diseño de API REST definido inicialmente. Estas modificaciones responden a decisiones tomadas durante el desarrollo y no implican que todas las funcionalidades originalmente planificadas se encuentren implementadas. Para identificar las diferencias, funcionalidades pendientes y modificaciones realizadas, consultar la sección de estado de implementación.
