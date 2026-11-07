@@ -7,6 +7,8 @@ Esta sección documenta los servicios y endpoints REST implementados actualmente
 
 Se detallan los endpoints desarrollados, sus métodos HTTP, funcionalidades y requisitos de acceso según el sistema de autenticación y autorización implementado.
 
+Consideración: La columna acceso no es definitiva todavía ya que puede sufrir cambios a la hora de enfrentar problemas con la integración al frontend.
+
 **Estado:** documentación correspondiente a la implementación actual del backend.
 
 ---
