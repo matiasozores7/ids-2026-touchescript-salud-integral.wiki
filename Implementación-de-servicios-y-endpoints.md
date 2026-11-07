@@ -11,83 +11,96 @@ Se detallan los endpoints desarrollados, sus métodos HTTP, funcionalidades y re
 
 ---
 
-## 2. Autenticación
 
-| Método | Endpoint | Descripción | Acceso |
-| :--- | :--- | :--- | :--- |
-| `POST` | `/auth/registro` | Registra un nuevo paciente en el sistema. | Público |
-| `POST` | `/auth/login` | Autentica al usuario y genera un token JWT. | Público |
-| `POST` | `/auth/logout` | Cierra la sesión e invalida el token JWT. | Autenticado |
+## Salud
+
+| Método | Endpoint | Acceso (admin, paciente, medico) |
+|---|---|---|
+| GET | /api/healthcheck | Público |
+
+## Autenticación
+
+| Método | Endpoint | Acceso (admin, paciente, medico) |
+|---|---|---|
+| POST | /api/auth/registro | Público |
+| POST | /api/auth/login | Público |
+| POST | /api/auth/logout | JWT — cualquier rol |
+
+## Pacientes
+
+| Método | Endpoint | Acceso (admin, paciente, medico) |
+|---|---|---|
+| GET | /api/pacientes | paciente |
+| POST | /api/pacientes | admin |
+| PATCH | /api/pacientes/{paciente_id} | admin |
+| DELETE | /api/pacientes/{paciente_id} | admin |
+
+## Médicos
+
+| Método | Endpoint | Acceso (admin, paciente, medico) |
+|---|---|---|
+| GET | /api/medicos | admin |
+| GET | /api/medicos/{medico_id} | admin |
+| POST | /api/medicos | admin |
+| PATCH | /api/medicos/{medico_id} | admin |
+| DELETE | /api/medicos/{medico_id} | admin |
+
+## Especialidades
+
+| Método | Endpoint | Acceso (admin, paciente, medico) |
+|---|---|---|
+| GET | /api/especialidades | admin |
+| POST | /api/especialidades | admin |
+| PUT | /api/especialidades/{especialidad_id} | admin |
+| DELETE | /api/especialidades/{especialidad_id} | admin |
+
+## Consultorios
+
+| Método | Endpoint | Acceso (admin, paciente, medico) |
+|---|---|---|
+| GET | /api/consultorios | admin |
+| POST | /api/consultorios | admin |
+| PUT | /api/consultorios/{consultorio_id} | admin |
+| DELETE | /api/consultorios/{consultorio_id} | admin |
+
+## Agendas
+
+| Método | Endpoint | Acceso (admin, paciente, medico) |
+|---|---|---|
+| POST | /api/agendas | admin |
+| GET | /api/medicos/{medico_id}/agendas | JWT — cualquier rol |
+| PUT | /api/agendas/{agenda_id} | admin |
+| DELETE | /api/agendas/{agenda_id} | admin |
+
+## Turnos y disponibilidad
+
+| Método | Endpoint | Acceso (admin, paciente, medico) |
+|---|---|---|
+| PATCH | /api/turnos/{turno_id}/estado | admin, medico |
+| POST | /api/turnos/generar | admin |
+| POST | /api/turnos | admin, paciente |
+| GET | /api/turnos/mis-turnos | admin, paciente |
+| GET | /api/turnos/{turno_id}/qr | admin, paciente |
+| PATCH | /api/turnos/{turno_id}/cancelar | admin, paciente |
+| POST | /api/turnos/checkin | admin |
+| PATCH | /api/turnos/{turno_id}/atendido | admin, medico |
+| POST | /api/turnos/marcar-ausentes | admin |
+| GET | /api/medicos/{medico_id}/dias-disponibles | JWT — cualquier rol |
+| GET | /api/medicos/{medico_id}/horarios-disponibles | JWT — cualquier rol |
+
+## Dashboard
+
+| Método | Endpoint | Acceso (admin, paciente, medico) |
+|---|---|---|
+| GET | /api/dashboard/sala-espera | admin |
+| GET | /api/dashboard/turnos-por-medico-especialidad | admin |
+| GET | /api/dashboard/ocupacion-consultorios | admin |
+| GET | /api/dashboard/ausentismo | admin |
+| GET | /api/dashboard/tiempo-espera | admin |
 
 ---
 
-## 3. Consultorios
-
-| Método | Endpoint | Descripción | Acceso |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/consultorios` | Obtiene el listado paginado de consultorios. | Administrador |
-| `POST` | `/consultorios` | Registra un nuevo consultorio. | Administrador |
-| `PUT` | `/consultorios/{consultorio_id}` | Actualiza los datos de un consultorio existente. | Administrador |
-| `DELETE` | `/consultorios/{consultorio_id}` | Da de baja un consultorio. | Administrador |
-
----
-
-## 4. Médicos
-
-| Método | Endpoint | Descripción | Acceso |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/medicos` | Obtiene el listado paginado de médicos. | Administrador |
-| `GET` | `/medicos/{medico_id}` | Obtiene los datos de un médico específico. | Administrador |
-| `POST` | `/medicos` | Registra un nuevo médico y sus datos de acceso. | Administrador |
-| `PATCH` | `/medicos/{medico_id}` | Modifica parcialmente los datos de un médico. | Administrador |
-| `DELETE` | `/medicos/{medico_id}` | Da de baja un médico. | Administrador |
-
----
-
-## 5. Pacientes
-
-| Método | Endpoint | Descripción | Acceso |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/pacientes` | Obtiene el listado de pacientes registrados. | No implementado |
-| `POST` | `/pacientes` | Registra un nuevo paciente. | No implementado |
-| `PUT` | `/pacientes/{paciente_id}` | Actualiza los datos de un paciente existente. | No implementado |
-| `DELETE` | `/pacientes/{paciente_id}` | Da de baja un paciente. | No implementado |
-
----
-
-## 6. Turnos
-
-| Método | Endpoint | Descripción | Acceso |
-| :--- | :--- | :--- | :--- |
-| `PUT / PATCH` | `/turnos/{turno_id}/estado` | Actualiza el estado de un turno existente. | Administrador, Médico |
-| `POST` | `/turnos/generar` | Genera turnos disponibles dentro de un rango de fechas, opcionalmente para un médico específico. | Administrador |
-| `POST` | `/turnos` | Reserva un turno disponible para un paciente. | Paciente, Administrador |
-| `GET` | `/turnos/mis-turnos` | Obtiene el listado paginado de turnos de un paciente, con posibilidad de filtrar por estado. | Paciente, Administrador |
-| `PUT / PATCH` | `/turnos/{turno_id}/cancelar` | Cancela un turno previamente reservado. | Paciente, Administrador |
-| `POST` | `/turnos/checkin` | Valida el token QR y registra el ingreso del paciente a la sala de espera. | Paciente, Administrador |
-| `PUT / PATCH` | `/turnos/{turno_id}/atendido` | Marca un turno como atendido. | Administrador, Médico |
-| `POST` | `/turnos/marcar-ausentes` | Identifica y marca como ausentes los turnos correspondientes. | Administrador |
-
----
-
-## 7. Especialidades
-
-| Método | Endpoint | Descripción | Acceso |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/especialidades` | Obtiene el listado paginado de especialidades, incluyendo enlaces HATEOAS. | Administrador |
-| `POST` | `/especialidades` | Registra una nueva especialidad. | Administrador |
-| `PUT` | `/especialidades/{especialidad_id}` | Actualiza los datos de una especialidad existente. | Administrador |
-| `DELETE` | `/especialidades/{especialidad_id}` | Elimina una especialidad existente. | Administrador |
-
-## 8. Salud del sistema
-
-| Método | Endpoint | Descripción | Acceso |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/healthcheck` | Verifica la disponibilidad y el estado operativo de la API. | Público |
-
----
-
-## 9. Servicios implementados
+## 2. Servicios implementados
 
 ### Autenticación
 - Registro de pacientes y creación de sus cuentas de usuario.
@@ -156,7 +169,7 @@ Se detallan los endpoints desarrollados, sus métodos HTTP, funcionalidades y re
 - Eliminación de especialidades.
 - Restricción de eliminación cuando existen médicos asociados a la especialidad.
 
-## 10. Características técnicas implementadas
+## 3. Características técnicas implementadas
 
 ### Autenticación y autorización
 
@@ -181,9 +194,8 @@ Se detallan los endpoints desarrollados, sus métodos HTTP, funcionalidades y re
 
 ---
 
-## 11. Consideraciones
+## 4. Consideraciones
 
 - Los endpoints del módulo de pacientes no cuentan actualmente con decoradores de autenticación o autorización.
-- En el código, el endpoint `/auth/protegido` es una ruta de prueba prevista para su eliminación por eso no se indicó aca.
 - En el módulo de turnos se documentan los permisos de administrador, médico y paciente. El rol de recepcionista se excluye de esta documentación debido a que su implementación no corresponde respecto a que operativamente no hay diferencia entre admin y recepcionista. 
 - Los endpoints documentados corresponden al código desarrollado hasta el momento y no representan necesariamente la totalidad de las funcionalidades previstas para la versión final del sistema.
