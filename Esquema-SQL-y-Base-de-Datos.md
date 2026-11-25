@@ -6,7 +6,7 @@ El sistema utiliza **MySQL** como motor de persistencia relacional, implementand
 
 A continuación se muestra el esquema de relaciones implementado en la base de datos del centro médico:
  
-<img width="1822" height="770" alt="image" src="https://github.com/user-attachments/assets/70291bf5-1654-4820-9265-a6e847aa196b" />
+<img width="100%" alt="Diagrama Entidad-Relación"  src="https://github.com/user-attachments/assets/70291bf5-1654-4820-9265-a6e847aa196b" />
 
 
 ---
